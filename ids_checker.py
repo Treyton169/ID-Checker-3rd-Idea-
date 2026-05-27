@@ -2,7 +2,7 @@ import os
 import random
 
 # The name of our text file
-FILE_NAME = "numbers.txt"
+FILE_NAME = "ids.txt"
 
 # 1. Generate a random number
 ids = input("Enter Your ID: ")

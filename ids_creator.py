@@ -2,7 +2,7 @@ import os
 import random
 import string
 
-FILE_NAME = "numbers.txt"
+FILE_NAME = "ids.txt"
 
 def generate_id():
     return "".join(random.choices(string.ascii_uppercase + string.digits, k=8))
