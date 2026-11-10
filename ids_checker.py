@@ -1,27 +1,26 @@
 import os
-import random
 
-# The name of our text file
 FILE_NAME = "ids.txt"
 
-# 1. Generate a random number
-ids = input("Enter Your ID: ")
 
-# 2. CHECK: See if the number is already in the file
-exists = False
+def load_ids():
+    if not os.path.exists(FILE_NAME):
+        return set()
 
-# We check if the file exists first so Python doesn't crash
-if os.path.exists(FILE_NAME):
-    with open(FILE_NAME, "r") as file:
-        # Read all lines, strip out extra spaces/newlines, and put them in a list
-        saved_numbers = file.read().splitlines()
+    with open(FILE_NAME, "r", encoding="utf-8") as file:
+        return {line.strip() for line in file if line.strip()}
 
-    # Check if our random number (as a string) is in that list
-    if str(ids) in saved_numbers:
-        exists = True
 
-# 3. DECIDE: If it exists, say True. If not, say False.
-if exists:
-    print(f"Result: True! {ids} is a valid ID.")
-else:
-    print(f"Result: False! {ids} is not a valid ID.")
+def main():
+    user_id = input("Enter Your ID: ").strip()
+    saved_ids = load_ids()
+    is_valid = user_id in saved_ids
+
+    if is_valid:
+        print(f"Result: True! {user_id} is a valid ID.")
+    else:
+        print(f"Result: False! {user_id} is not a valid ID.")
+
+
+if __name__ == "__main__":
+    main()
